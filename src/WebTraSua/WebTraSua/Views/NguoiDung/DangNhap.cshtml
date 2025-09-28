@@ -1,0 +1,111 @@
+﻿@{
+    ViewBag.Title = "Đăng Nhập";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+<style>
+    .login-container {
+        width: 400px;
+        margin: 50px auto;
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        text-align: center;
+    }
+
+    .login-title {
+        font-size: 32px;
+        font-weight: bold;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .login-message {
+        color: red;
+        margin-bottom: 10px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+        text-align: left;
+    }
+
+        .form-group label {
+            display: block;
+            font-size: 18px;
+            color: #0094ff;
+            margin-bottom: 6px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            font-size: 18px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+    .form-actions {
+        margin-top: 20px;
+    }
+
+    .btn-login {
+        width: 100%;
+        padding: 12px;
+        font-size: 18px;
+        color: #fff;
+        background-color: #0094ff;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+        .btn-login:hover {
+            background-color: #0073cc;
+        }
+
+    .register-link {
+        margin-top: 20px;
+        font-size: 16px;
+        color: #333;
+    }
+
+        .register-link a {
+            color: #0094ff;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+            .register-link a:hover {
+                text-decoration: underline;
+            }
+
+</style>
+<div class="login-container">
+    <h3 class="login-title">Đăng Nhập</h3>
+    <h4 class="login-message">@ViewBag.ThongBao</h4>
+
+    @using (Html.BeginForm())
+    {
+        @Html.ValidationSummary(true, "", new { @class = "validation-summary" })
+
+        <div class="form-group">
+            <label for="TaiKhoan">Tài Khoản</label>
+            <input type="text" id="TaiKhoan" name="TaiKhoan" required autocomplete="off" />
+        </div>
+
+        <div class="form-group">
+            <label for="MatKhau">Mật Khẩu</label>
+            <input type="password" id="MatKhau" name="MatKhau" required autocomplete="off" />
+        </div>
+
+        <div class="form-actions">
+            <input type="submit" value="Đăng Nhập" class="btn-login" />
+        </div>
+
+        <div class="register-link">
+            <span>Hoặc</span> @Html.ActionLink("Đăng Kí Để Làm Thành Viên.", "DangKi", "NguoiDung")
+        </div>
+    }
+</div>
